@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (RGB channels so Tailwind opacity modifiers work) */
+:root {
+  --bg: 245 245 255;     /* Soft White */
+  --fg: 37 43 73;        /* Deep Slate */
+  --card: 255 255 255;
+  --muted: 84 90 124;
+  color-scheme: light;
+}
+.dark {
+  --bg: 17 21 45;        /* Midnight Navy */
+  --fg: 245 245 255;     /* Soft White */
+  --card: 37 43 73;      /* Deep Slate */
+  --muted: 185 166 255;  /* Lavender */
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Smooth colour change when the theme switches */
+body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* Soft gradient text used for key headings */
+.text-gradient {
+  background: linear-gradient(120deg, #B9A6FF 0%, #795BFF 45%, #B9A6FF 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Subtle grid texture for hero and auth backgrounds */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--fg) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg) / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Respect users who turn off motion on their phone */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

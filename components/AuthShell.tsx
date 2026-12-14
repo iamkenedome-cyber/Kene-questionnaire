@@ -1,13 +1,31 @@
+// Save as: components/AuthShell.tsx (replaces the Stage 1 version)
+// Shows the photo at public/auth-hero.jpg behind the form, faded into Midnight Navy.
+// If the photo is missing, the navy background still shows, so nothing breaks.
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-// Shared layout for login and sign-up. The photo is NOT included by default:
-// add one to /public only after you confirm the consent requirements.
-export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+export function AuthShell({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
+}) {
   return (
     <main className="relative min-h-screen overflow-hidden bg-navy text-soft">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+      {/* Photo: decorative, so alt is empty. Greyscale and faded so the form stays readable */}
+      <img
+        src="/auth-hero.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-[center_20%] opacity-30 grayscale"
+      />
+      {/* Navy fade: strongest at the bottom where the form sits, so text stays readable */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/80 to-navy" />
+      {/* Soft violet glow that links the photo to the brand */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 h-96 w-96 animate-drift rounded-full bg-brand/30 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 animate-drift rounded-full bg-lavender/20 blur-3xl [animation-delay:-9s]" />
 
